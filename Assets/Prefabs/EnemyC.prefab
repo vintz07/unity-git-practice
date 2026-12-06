@@ -196,7 +196,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6233cb286b9f13641a05b58495890720, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyA
-  explosionPrefab: {fileID: 7130363148833384344, guid: 5128082e5e500674e9e59047150760d7, type: 3}
+  explosionPrefab: {fileID: 8697386521808675564, guid: 5128082e5e500674e9e59047150760d7, type: 3}
+  explosionDuration: 0.8
   speed: 0.5
   maxHealth: 40
   horizontalRange: 4.5
