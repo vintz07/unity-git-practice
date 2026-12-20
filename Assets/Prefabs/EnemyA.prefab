@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3906983783589380291}
   - component: {fileID: 2449057952933818001}
   - component: {fileID: 8291728686478703990}
+  - component: {fileID: 3258757919405029825}
   - component: {fileID: 6100195202525565077}
   - component: {fileID: 720099728626926503}
   m_Layer: 8
@@ -122,6 +123,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &3258757919405029825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244260622338009934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10049852d92242b46885371031f17b29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::enemy_score
+  enemyKind: 0
+  fighterScore: 30
+  eliteScore: 300
+  bossScore: 1000
 --- !u!114 &6100195202525565077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,6 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyA
   explosionPrefab: {fileID: 8697386521808675564, guid: 5128082e5e500674e9e59047150760d7, type: 3}
   explosionDuration: 0.8
+  scoreValue: 100
   speed: 3
   maxHealth: 10
   horizontalRange: 1.5

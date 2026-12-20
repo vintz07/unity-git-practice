@@ -14,17 +14,38 @@ public class PlayerController : MonoBehaviour
     public float recoilAmount = 0.2f;
     public float recoilSpeed = 10f;
 
-    // 이미지 변경 변수 추가
-    public Sprite normalSprite;
+    // 좌우 이미지 변경 변수
     public Sprite leftSprite;
     public Sprite rightSprite;
 
+    // 좌우 이미지 전용 Sprite Renderer
+    public SpriteRenderer directionRenderer;
+
+    // 중앙 애니메이션의 Sprite Renderer
     private SpriteRenderer spriteRenderer;
+
+    // 원래 크기와 위치 저장
+    private Vector3 originalScale;
+    private Vector3 originalPosition;
+
+    // 효과 중복 실행 방지
+    private Coroutine shootCoroutine;
+    private Coroutine recoilCoroutine;
 
     void Start()
     {
         // 플레이어 이미지 가져오기
         spriteRenderer = playerSprite.GetComponent<SpriteRenderer>();
+
+        // 중앙 애니메이션은 그대로 유지
+        spriteRenderer.enabled = true;
+
+        // 좌우 이미지는 처음에 숨김
+        directionRenderer.enabled = false;
+
+        // 원래 크기와 위치 저장
+        originalScale = transform.localScale;
+        originalPosition = playerSprite.localPosition;
 
         for (int i = 1; i < scores.Length; i++)
             scores[i - 1] = (i + 1) * 10;
@@ -44,25 +65,42 @@ public class PlayerController : MonoBehaviour
         Vector3 direction = new Vector3(x, y, 0);
         transform.position += direction.normalized * speed * Time.deltaTime;
 
-        // 방향에 따라 이미지 변경
+        // 좌우 방향에 따라서만 이미지 변경
         if (x < 0)
         {
-            spriteRenderer.sprite = leftSprite;
+            directionRenderer.enabled = true;
+            directionRenderer.sprite = leftSprite;
         }
         else if (x > 0)
         {
-            spriteRenderer.sprite = rightSprite;
+            directionRenderer.enabled = true;
+            directionRenderer.sprite = rightSprite;
         }
         else
         {
-            spriteRenderer.sprite = normalSprite;
+            directionRenderer.enabled = false;
         }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            StartCoroutine(ShootEffect());
-            StartCoroutine(RecoilEffect());
+            // 기존 효과가 실행 중이면 중단하고 원래 상태로 복구
+            if (shootCoroutine != null)
+            {
+                StopCoroutine(shootCoroutine);
+                transform.localScale = originalScale;
+            }
 
+            if (recoilCoroutine != null)
+            {
+                StopCoroutine(recoilCoroutine);
+                playerSprite.localPosition = originalPosition;
+            }
+
+            // 효과 다시 실행
+            shootCoroutine = StartCoroutine(ShootEffect());
+            recoilCoroutine = StartCoroutine(RecoilEffect());
+
+            // 총알 3발 발사
             for (int i = 0; i < 3; i++)
             {
                 GameObject Bullet = Instantiate(BulletPrefab);
@@ -79,8 +117,7 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator ShootEffect()
     {
-        Vector3 originalScale = transform.localScale;
-
+        // 항상 원래 크기를 기준으로 변경
         transform.localScale = new Vector3(
             originalScale.x * 0.9f,
             originalScale.y * 1.2f,
@@ -89,13 +126,15 @@ public class PlayerController : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f);
 
+        // 원래 크기로 복구
         transform.localScale = originalScale;
+
+        shootCoroutine = null;
     }
 
     IEnumerator RecoilEffect()
     {
-        Vector3 originalPosition = playerSprite.localPosition;
-
+        // 원래 위치를 기준으로 반동
         playerSprite.localPosition =
             originalPosition + Vector3.up * recoilAmount;
 
@@ -114,9 +153,14 @@ public class PlayerController : MonoBehaviour
             yield return null;
         }
 
+        // 원래 위치로 복구
         playerSprite.localPosition = originalPosition;
+
+        recoilCoroutine = null;
     }
 }
+
+
 
 
 

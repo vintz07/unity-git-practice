@@ -1,5 +1,4 @@
 
-
 using UnityEngine;
 
 public class enemy : MonoBehaviour
@@ -8,6 +7,9 @@ public class enemy : MonoBehaviour
 
     // 폭발 애니메이션 재생 시간 (Inspector에서 수정)
     public float explosionDuration = 1.0f;
+
+    // enemy_score 컴포넌트가 없을 때 사용할 기본 점수
+    public int scoreValue = 100;
 
     float health = 50.0f;
 
@@ -29,6 +31,17 @@ public class enemy : MonoBehaviour
     public void SetHealth(float value)
     {
         health = value;
+    }
+
+    protected virtual int GetKillScore()
+    {
+        enemy_score scoreComp = GetComponent<enemy_score>();
+        if (scoreComp != null)
+        {
+            return scoreComp.GetKillScore();
+        }
+
+        return scoreValue;
     }
 
     private void TakeDamge(int value)
@@ -53,6 +66,11 @@ public class enemy : MonoBehaviour
 
     void Die()
     {
+        if (GameTimer.Instance != null)
+        {
+            GameTimer.Instance.AddScore(GetKillScore());
+        }
+
         if (explosionPrefab != null)
         {
             GameObject explosion = Instantiate(
@@ -144,5 +162,3 @@ public class enemy : MonoBehaviour
         }
     }
 }
-
-
