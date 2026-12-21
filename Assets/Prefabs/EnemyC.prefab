@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: -3497336239848067702}
   m_Layer: 8
   m_Name: EnemyC
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemy_score
   enemyKind: 1
   fighterScore: 30
-  eliteScore: 50
+  eliteScore: 300
   bossScore: 1000
 --- !u!114 &-34728175907011735
 MonoBehaviour:
@@ -214,8 +214,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyA
   explosionPrefab: {fileID: 8697386521808675564, guid: 5128082e5e500674e9e59047150760d7, type: 3}
+  boomExplosionPrefab: {fileID: 6390893132367993279, guid: eab55bf6053224f43bb9ee1e80d3eb46, type: 3}
   explosionDuration: 0.8
+  boomExplosionDuration: -1
   scoreValue: 100
+  itemBoomPrefab: {fileID: 7501632722201940865, guid: 1e4a479cd2f7fad49ac5abfdbdbd9ad9, type: 3}
+  boomDropChance: 3
   speed: 0.5
   maxHealth: 40
   horizontalRange: 4.5
